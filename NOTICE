@@ -1,0 +1,20 @@
+绿茶狗表情
+Copyright (c) 2026 fdhrthrth (dream)
+
+This repository contains two kinds of works with different licenses:
+
+1. Source code — build.py, index.template.html, GitHub Actions workflow and
+   other source files — is licensed under the MIT License. See LICENSE.
+
+2. Emoji images under the emojis/ directory (and under packs/ in the mirror
+   repository) are licensed separately under the Lvchagou Emoji License 1.0
+   (non-commercial use, attribution required). See LICENSE-EMOJI.md.
+
+The MIT License does NOT apply to the emoji images. Commercial use of the
+emoji images is prohibited without written permission from the author.
+
+Author: fdhrthrth (dream) — https://github.com/fdhrthrth
+Emoji repository: https://github.com/fdhrthrth/lvchagou-emoji
+
+PHP forums built with bbs1org are additionally authorized to use the emoji
+images, provided attribution is kept.
