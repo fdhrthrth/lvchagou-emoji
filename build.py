@@ -12,7 +12,6 @@
 
 用法：
     python build.py --out _site --base-url https://name.github.io/lvchagou-emoji/
-    python build.py --out _site --base-url ... --zip _site/lvchagou-emojis.zip
 
 只依赖 Python 标准库（3.8+）。
 """
@@ -25,7 +24,6 @@ import json
 import re
 import shutil
 import sys
-import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -178,19 +176,6 @@ def copy_docs(out: Path) -> None:
         shutil.copytree(docs, out / "docs", dirs_exist_ok=True)
 
 
-def package_zip(pairs: list, out_zip: Path, payload: dict) -> None:
-    """生成整包下载 ZIP：emojis/ 原图 + emojis.json + 许可与署名文件。"""
-    out_zip.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("emojis.json", json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
-        for src, pack_id, file_name in pairs:
-            zf.write(src, arcname="%s/%s/%s" % (IMAGE_DIR, pack_id, file_name))
-        for name in ("LICENSE-EMOJI.md", "ATTRIBUTION.md", "NOTICE", "LICENSE"):
-            src = ROOT / name
-            if src.is_file():
-                zf.write(src, arcname=name)
-
-
 def asset_url(base_url: str, pack_id: str, file_name: str) -> str:
     rel = quote("%s/%s/%s" % (IMAGE_DIR, pack_id, file_name))
     return base_url + rel if base_url else rel
@@ -277,7 +262,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="构建绿茶狗表情展示站")
     parser.add_argument("--out", default="_site", help="输出目录（默认 _site）")
     parser.add_argument("--base-url", default="", help="站点访问地址，必须带结尾斜杠")
-    parser.add_argument("--zip", default="", help="额外生成整包下载 ZIP 路径")
     parser.add_argument("--no-clean", action="store_true", help="保留输出目录里的旧文件")
     args = parser.parse_args()
 
@@ -297,15 +281,6 @@ def main() -> None:
     (out / "emojis.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-
-    zip_url = ""
-    if args.zip:
-        zip_path = (ROOT / args.zip).resolve() if not Path(args.zip).is_absolute() else Path(args.zip)
-        package_zip(pairs, zip_path, payload)
-        try:
-            zip_url = base_url + quote(zip_path.relative_to(out).as_posix())
-        except ValueError:
-            zip_url = ""
 
     copy_docs(out)
 
@@ -328,11 +303,6 @@ def main() -> None:
         repo_button = '<span class="btn ghost is-pending">仓库地址待补充</span>'
         repo_link = '<span class="pending">仓库地址待补充</span>'
 
-    if zip_url:
-        download_zip = '<a class="btn ghost" href="%s">下载全部 ZIP<span class="arrow">↓</span></a>' % html.escape(zip_url, quote=True)
-    else:
-        download_zip = '<span class="btn ghost is-pending">ZIP 未生成</span>'
-
     favicon_url = asset_url(base_url, first_pack["id"], first_item["file"])
 
     template = TEMPLATE.read_text(encoding="utf-8")
@@ -351,7 +321,6 @@ def main() -> None:
         "{{GALLERY}}": build_gallery(packs, base_url),
         "{{HERO_EMOJIS}}": build_hero(packs, base_url),
         "{{ATTR_TEXT}}": html.escape(attr_text),
-        "{{DOWNLOAD_ZIP}}": download_zip,
         "{{JSON_URL}}": "emojis.json",
         "{{FAVICON_URL}}": html.escape(favicon_url, quote=True),
         "{{OG_IMAGE}}": html.escape(favicon_url, quote=True),
@@ -371,8 +340,6 @@ def main() -> None:
     print("表情数：%d 个" % total_items)
     print("体积：%s MB" % size_mb)
     print("输出：%s" % out)
-    if args.zip:
-        print("ZIP：%s" % args.zip)
     if not base_url:
         print("提示：未提供 --base-url，首页里的图片地址会使用相对路径。", file=sys.stderr)
     if not REPO_URL:

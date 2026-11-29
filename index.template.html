@@ -117,11 +117,6 @@ h2{margin:0 0 8px;font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacin
 .search input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--text);font-size:13.5px;outline:none}
 .search input::placeholder{color:var(--subtle)}
 .search kbd{padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.04);color:var(--subtle);font:11px/1.6 ui-monospace,Consolas,monospace}
-.chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
-.chip:hover{border-color:rgba(61,242,161,.45);color:var(--text);background:rgba(61,242,161,.07);text-decoration:none}
-.chip svg{width:15px;height:15px}
-.chip.primary{background:var(--grad);color:#03120b;border-color:transparent;font-weight:650}
-.chip.pending{color:var(--subtle);border-style:dashed;cursor:default}
 .gallery-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px;color:var(--subtle);font-size:12px}
 .credit{color:var(--subtle)}
 .credit a{color:var(--muted)}
@@ -162,8 +157,8 @@ h2{margin:0 0 8px;font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacin
 .attr-head strong{font-size:14px}
 pre{margin:0;padding:13px 14px;border:1px solid var(--line-2);border-radius:var(--radius-sm);background:#030806;color:#cfe9da;font:12.2px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .attr-pre{max-height:230px}
-.copy-btn,.copy-field button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:var(--text);font-size:12.5px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.copy-btn:hover,.copy-field button:hover{border-color:rgba(61,242,161,.5);background:rgba(61,242,161,.1);color:var(--green)}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:var(--text);font-size:12.5px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.copy-btn:hover{border-color:rgba(61,242,161,.5);background:rgba(61,242,161,.1);color:var(--green)}
 .fineprint{margin:18px 0 0;color:var(--subtle);font-size:12.5px}
 .fineprint code{padding:1px 5px;border-radius:4px;background:rgba(61,242,161,.09);color:var(--green)}
 .license-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -181,10 +176,6 @@ pre{margin:0;padding:13px 14px;border:1px solid var(--line-2);border-radius:var(
 .license-foot{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line-2);color:var(--subtle);font-size:12.5px}
 .license-foot p{margin:5px 0}
 .license-foot a{color:var(--muted)}
-.import-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.copy-field{display:flex;flex:1 1 420px;align-items:center;gap:10px;min-width:0;padding:8px 9px 8px 14px;border:1px solid var(--line);border-radius:999px;background:#040a07}
-.copy-field code{flex:1 1 auto;min-width:0;color:var(--green);font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.copy-field button{flex:0 0 auto}
 footer{padding:44px 0 64px;margin-top:40px;border-top:1px solid var(--line-2);color:var(--subtle);font-size:12.5px}
 .footer-main{display:flex;align-items:center;gap:12px}
 .footer-main strong{color:var(--text);font-size:14px}
@@ -279,7 +270,6 @@ footer{padding:44px 0 64px;margin-top:40px;border-top:1px solid var(--line-2);co
       <a href="#gallery">表情墙</a>
       <a href="#usage">使用注意</a>
       <a href="#license">授权</a>
-      <a href="#download">下载</a>
       <a class="nav-gh" href="{{GITHUB_URL}}" target="_blank" rel="noopener">@{{AUTHOR_GITHUB}}</a>
     </nav>
   </div>
@@ -299,7 +289,6 @@ footer{padding:44px 0 64px;margin-top:40px;border-top:1px solid var(--line-2);co
       </div>
       <div class="hero-actions">
         <a class="btn primary" href="#gallery">逛表情墙<span class="arrow">↓</span></a>
-        {{DOWNLOAD_ZIP}}
         {{REPO_BUTTON}}
       </div>
       <p class="hero-note">使用即表示同意 <a href="#license">署名与非商业条款</a>。仓库地址：{{REPO_LINK}}</p>
@@ -389,20 +378,6 @@ footer{padding:44px 0 64px;margin-top:40px;border-top:1px solid var(--line-2);co
       <p><strong>bbs1org 特别授权</strong>：所有使用 bbs1org 构建的 PHP 论坛均可使用本表情包，使用时仍需署名 {{AUTHOR_GITHUB}}（{{AUTHOR_NAME}}）。</p>
       <p>仓库地址：{{REPO_LINK}}。商用授权请联系 GitHub <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">@{{AUTHOR_GITHUB}}</a>。</p>
     </div>
-  </section>
-
-  <section class="panel wrap" id="download">
-    <div class="panel-head">
-      <p class="eyebrow small"><span></span>DOWNLOAD</p>
-      <h2>整包下载</h2>
-      <p>下载全部 {{TOTAL_ITEMS}} 个表情，或使用 JSON 索引接入自己的博客、论坛或项目。</p>
-    </div>
-    <div class="import-row">
-      {{DOWNLOAD_ZIP}}
-      <a class="chip" href="{{JSON_URL}}" target="_blank" rel="noopener">emojis.json</a>
-      <a class="chip" href="{{LICENSE_URL}}" target="_blank" rel="noopener">表情许可协议</a>
-    </div>
-    <p class="fineprint">ZIP 内包含 <code>emojis/</code> 原图、<code>emojis.json</code>、许可协议和署名模板。禁止商用，使用请署名 {{AUTHOR_GITHUB}}（{{AUTHOR_NAME}}）。</p>
   </section>
 </main>
 
