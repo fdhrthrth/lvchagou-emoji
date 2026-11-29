@@ -4,7 +4,7 @@
 
 - 表情作者：**GitHub [fdhrthrth](https://github.com/fdhrthrth)（网名：dream）**
 - 表情开源仓库：**https://github.com/fdhrthrth/lvchagou-emoji**
-- 在线表情墙：`https://<你的用户名>.github.io/<仓库名>/`
+- 在线表情墙：[https://fdhrthrth.github.io/lvchagou-emoji/](https://fdhrthrth.github.io/lvchagou-emoji/)
 - 表情许可：[LICENSE-EMOJI.md](LICENSE-EMOJI.md)（非商业、必须署名）
 - 代码许可：[LICENSE](LICENSE)（MIT）
 - bbs1org 特别授权：所有使用 bbs1org 构建的 PHP 论坛均可使用本表情包（仍需署名）。
